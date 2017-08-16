@@ -86,15 +86,15 @@ The selected expression/numerical columns that should be used as expression seri
 
 Specification for the data input form of Expression Series 1, i.e. what data transformation has been applied already (default: Raw). 
 
-> <sub>*Raw: unprocessed, untransformed data.*
+* Raw: unprocessed, untransformed data.
 
-> <sub>*ln: log_e transformed data.*
+* ln: log_e transformed data.
 
-> <sub>*log_2: log_2 transformed data.*
+* log_2: log_2 transformed data.
 
-> <sub>*log_10: log_10 transformed data.*
+* log_10: log_10 transformed data.
 
-> <sub>*log_custom: log_X transformed data, where X is a specified positive real value*
+* log_custom: log_X transformed data, where X is a specified positive real value
 
 ### Expression Series 2
 
