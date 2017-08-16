@@ -100,13 +100,13 @@ Specification for the data input form of Expression Series 1, i.e. what data tra
 
 The selected expression/numerical columns that should be used as expression series 2 (typically protein concentration data) which comes after expression series 1 (default: second half of expression/numerical columns).
 
-Same order as [Expression Series 1](#heading=h.6iequ8647567). The number of columns should also match expression series 1. 
+Same order as [Expression Series 1](#expression-series-1). The number of columns should also match expression series 1. 
 
 ### Data Input Form 2
 
 Specification for the data input form of Expression Series 2 (default: Raw).
 
-[Same as Data Input Form 1](#heading=h.jq3zz0efixpi)
+[Same as Data Input Form 1](#data-input-form-1)
 
 ## MCMC Parameters
 
