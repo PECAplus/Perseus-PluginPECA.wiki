@@ -40,19 +40,17 @@ Specifies the file path of the function annotation file that should be used for 
 
 *Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'. [Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
 
-// One can produce such a file by saving an Excel file (on Windows) as '.txt'. 
 
-	***File Format***
+***File Format***:
 
-	*First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB*
+	First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB
 
-	*Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved*
+	Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved
 
-	*Third column named as 'pathway', specifying the pathways involved*
+	Third column named as 'pathway', specifying the pathways involved
 
 [Sample file with annotations for human genes](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/module.txt)
 
-//github
 
 ### Enrichment Analysis FDR Cutoff
 
@@ -132,11 +130,11 @@ The main/expression columns are the log_e transformed Expression Series 1 and Ex
 
 The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points
 
-	*RX is the rate ratio for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)*
+	RX is the rate ratio for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
 
-	*signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation*
+	signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation
 
-	*FDRX is the False Discovery Rate, where X is the interval between the time intervals above*
+	FDRX is the False Discovery Rate, where X is the interval between the time intervals above
 
 NOTE: the rate ratio itself does NOT inform on the significance or direction of the change. The DIFFERENCE between consecutive rate ratios (adjacent time intervals) describes the direction of change, and the FDR the significance. 
 
@@ -144,24 +142,24 @@ NOTE: the rate ratio itself does NOT inform on the significance or direction of 
 
 The text column contains: the gene name column provided from [Gene Name Column](#heading=h.ftah2ydkxo03), GO_name, GO_id
 
-	*GO_name is the name of the Gene Ontology*
+	GO_name is the name of the Gene Ontology
 
-	*GO_id is the ID of the Gene Ontology*
+	GO_id is the ID of the Gene Ontology
 
 The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X), where X is the interval between the time intervals corresponding to signedCPSX
 
-	*MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X*
+	MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
 
-	*MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X*
+	MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
 
-	*Max(Both) is the maximum value of -log_10(Sig(X)) for all X*
+	Max(Both) is the maximum value of -log_10(Sig(X)) for all X
 
-	*GO_size is the number of genes in the pathway*
+	GO_size is the number of genes in the pathway
 
-	*GO_size_background is the number of genes in the pathway that appears in the experimental data*
+	GO_size_background is the number of genes in the pathway that appears in the experimental data
 
-	*Up(X) is the p-value calculated from the number of up-regulated genes*
+	Up(X) is the p-value calculated from the number of up-regulated genes
 
-	*Down(X) is the p-value calculated from the number of down-regulated genes*
+	Down(X) is the p-value calculated from the number of down-regulated genes
 
-	*Sig(X) is the p-value calculated from the number of up and down-regulated genes*
+	Sig(X) is the p-value calculated from the number of up and down-regulated genes
