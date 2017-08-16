@@ -6,7 +6,7 @@ NOTE: if the data was derived from SILAC experiments, use PECA-pS instead. If on
 
 NOTE: the degradation rates for each interval can be easily average over the entire time course and converted to half-lives using the following formula:
 
-XXX
+![](images/halfLife.gif), where  ![](images/lambda.gif)  is the average degradation rate
 
 # Parameters
 
