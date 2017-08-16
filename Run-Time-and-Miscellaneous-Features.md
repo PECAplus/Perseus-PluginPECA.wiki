@@ -2,7 +2,7 @@
 
 See [Parameters and Files used](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples)
 
-The run time using a Windows 10 Home with Intel(R) COre(TM) i7-4710HQ CPU @2.50GHz, 16GB DDR3L SDRAM:
+The run time using a Windows 10 Home with Intel(R) Core(TM) i7-4710HQ CPU @2.50GHz, 16GB DDR3L SDRAM:
 
 * PECA Core (2130 genes, 8 time points) ~48 minutes
 
