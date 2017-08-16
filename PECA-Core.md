@@ -146,13 +146,13 @@ NOTE: the rate ratio itself does NOT inform on the significance or direction of 
 
 The text column contains: the gene name column provided from [Gene Name Column](#heading=h.ftah2ydkxo03), GO_name, GO_id
 
-	GO_name is the name of the Gene Ontology
+* GO_name is the name of the Gene Ontology
 
-	GO_id is the ID of the Gene Ontology
+* GO_id is the ID of the Gene Ontology
 
 The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X), where X is the interval between the time intervals corresponding to signedCPSX
 
-	MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
+* MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
 
 	MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
 
