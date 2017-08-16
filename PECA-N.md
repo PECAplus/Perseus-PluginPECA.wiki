@@ -1,167 +1,91 @@
 # Description
 
-PECA Core implements the core functionality for analyzing a two-level time series data set (e.g. paired protein and mRNA concentration data). It identifies significantly regulated genes at each time point with probability scores of significant change points. 
-
-Note that PECA Core does not deconvolute the contributions of changes in synthesis or degradation. 
+PECA-N (Network) module is modified from PECA to incorporate user-provided biological network data into the inference of rate parameter changes in co-regulated genes, where it is assumed that functionally related genes tend to be co-regulated along the time course. 
 
 # Parameters
 
 ## Working Directory
 
-Specifies the directory where input files, output matrices and plots produced by PECA will be saved. It can be specified manually by typing in the path or the folder can be provided by using the "Select" button. 
+See [PECA Core Working Directory](#heading=h.w6ot40ipphv0)
 
-*Friendly Reminder*: DO NOT SELECT DESKTOP as the tool produces MANY files
+## About Data
 
-## About the Data
-
-### Number of Replicates
-
-Specification of the number of replicate experiments in the datasets for expression series 1 and 2 (default: 1)
+See [PECA Core About Data](#heading=h.blj4i5lwm1ul)
 
 ## Smoothing
 
-If checked, Gaussian Process (GP) smoothing will be applied to the datasets (default: unchecked).
+See [PECA Core Smoothing](#heading=h.cr5s5co06zir)
 
-### Gaussian Process Variance Parameter 
+## Module Info
 
-Determines the variation of values from the mean (default 2.0). A small value will result in the function values changing quickly.
+Specifies info about the user-provided biological network data. Similar to PECA with GSEA option checked, time-dependent functional enrichment analysis will be performed on the output matrix and a similar additional resulting matrix will be produced.
 
-### Gaussian Process Scale Parameter
+### Function Annotation File
 
-Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
+See [PECA Core Function Annotation File](#heading=h.h15d9tpk94k9)
 
-## Function Enrichment Analysis (FEA)
+### Minimum Size of Pathways
 
-If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA and the result will be displayed as an additional output matrix (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+Specifies the minimum number of significant genes needed in a pathway for it to be considered (default 1). The value should be a non-negative integer.
 
-### Biological Function Annotation Files
+### Maximum Size of Pathways
 
-Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
-
-*Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'. [Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
-
-// One can produce such a file by saving an Excel file (on Windows) as '.txt'. 
-
-	***File Format***
-
-	*First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB*
-
-	*Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved*
-
-	*Third column named as 'pathway', specifying the pathways involved*
-
-[Sample file with annotations for human genes](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/module.txt)
-
-//github
+Specifies the maximum number of genes needed in a pathway for it to be considered (default 20). The value should be a non-negative integer.
 
 ### Enrichment Analysis FDR Cutoff
 
-Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
+See [PECA Core Enrichment Analysis FDR Cutoff](#heading=h.jzksf2s7d0z8)
 
-### Minimum % of Genes to Consider a Pathway to Be Tested
+### Minimum % of Genes to Consider a Pathway
 
-Specifies the minimum percentage of genes needed in the experimental data for a pathway to be analyzed (default 0). For instance, if 20% is specified, then at least 20 genes need to be present in the experimental data for a pathway of 100 genes. The value of this parameter should lie between 0 and 100.  
+See [PECA Core Minimum % of Genes to Consider a Pathway](#heading=h.40in8e6uzeqm)
 
-### Minimum Number of Genes For Hypothesis Testing
+### Minimum Number For Hypothesis Testing
 
-Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer. 
+See [PECA Core Minimum Number For Hypothesis Testing](#heading=h.ol9sgf47cfoj)
 
 ## Select Data
 
-### Gene Name Column
-
-The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
-
-### Expression Series 1
-
-The selected expression/numerical columns that should be used as expression series 1 (typically mRNA concentration data), which comes before expression series 2 (typically protein concentration data) where expression series 1 represents degradation and 2 represents synthesis.
-
-> <sub>*The columns should be ordered by timepoints and then by replicates.*
-
-> <sub>*Order:  time point 1 replicate 1, … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2* 
-
-### Data Input Form 1 
-
-Specification for the data input form of Expression Series 1, i.e. what data transformation has been applied already (default: Raw). 
-
-> <sub>*Raw: unprocessed, untransformed data.*
-
-> <sub>*ln: log_e transformed data.*
-
-> <sub>*log_2: log_2 transformed data.*
-
-> <sub>*log_10: log_10 transformed data.*
-
-> <sub>*log_custom: log_X transformed data, where X is a specified positive real value*
-
-### Expression Series 2
-
-The selected expression/numerical columns that should be used as expression series 2 (typically protein concentration data) which comes after expression series 1 (default: second half of expression/numerical columns).
-
-Same order as [Expression Series 1](#heading=h.6iequ8647567). The number of columns should also match expression series 1. 
-
-### Data Input Form 2
-
-Specification for the data input form of Expression Series 2 (default: Raw).
-
-[Same as Data Input Form 1](#heading=h.jq3zz0efixpi)
+See [PECA Core Select Data](#heading=h.c2xc5jtnr1va)
 
 ## MCMC Parameters
 
-PECA model parameters are estimated using a sampling-based algorithm called MCMC (Markov chain Monte Carlo), which requires the parameters below. All values should be positive integers.
-
-### MCMC Burn-In
-
-Defines the iterations to be thrown away at the beginning of MCMC run, i.e. the burn-in period (default: 1000).
-
-### MCMC Thinning
-
-Defines the interval in which iterations of MCMC are recorded (default: 10).
-
-### MCMC Samples
-
-Defines the total of number of post-burn-in samples to be recorded from MCMC (default: 1000).
+See [PECA Core MCMC Parameters](#heading=h.re4q74rpxfs4)
 
 # Output
 
-## General Output
+Produces two matrices as output:
 
-The text column is the gene name column provided by [Gene Name Column](#heading=h.ftah2ydkxo03).
+> <sub>1. See [PECA Core General Output](#heading=h.t8d5f1ehsoyd)
 
-The main/expression columns are the log_e transformed Expression Series 1 and Expression Series 2 data sets. 
+> <sub>2. Enrichment Analysis Matrix (contains an extra GO_EdgeCount column compared to PECA Core Enrichment Analysis Matrix):
 
-The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points
+For matrix 2:
 
-	*RX is the rate ratio for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)*
+The text column contains: the gene name column provided from [Gene Name Column](https://docs.google.com/document/d/1v46yjeTMdryhBfDTc_f8ixbqk1OojArlNT7zquf8AUk/edit#heading=h.ftah2ydkxo03), GO_name, GO_id
 
-	*signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation*
+> <sub>*GO_name is the name of the Gene Ontology*
 
-	*FDRX is the False Discovery Rate, where X is the interval between the time intervals above*
-
-NOTE: the rate ratio itself does NOT inform on the significance or direction of the change. The DIFFERENCE between consecutive rate ratios (adjacent time intervals) describes the direction of change, and the FDR the significance. 
-
-## FEA Output (if FEA had been checked)
-
-The text column contains: the gene name column provided from [Gene Name Column](#heading=h.ftah2ydkxo03), GO_name, GO_id
-
-	*GO_name is the name of the Gene Ontology*
-
-	*GO_id is the ID of the Gene Ontology*
+> <sub>*GO_id is the ID of the Gene Ontology*
 
 The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X), where X is the interval between the time intervals corresponding to signedCPSX
 
-	*MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X*
+> <sub>*MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X*
 
-	*MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X*
+> <sub>*MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X*
 
-	*Max(Both) is the maximum value of -log_10(Sig(X)) for all X*
+> <sub>*Max(Both) is the maximum value of -log_10(Sig(X))for all X*
 
-	*GO_size is the number of genes in the pathway*
+> <sub>*GO_size is the number of genes in the pathway*
 
-	*GO_size_background is the number of genes in the pathway that appears in the experimental data*
+> <sub>*GO_size_background is the number of genes in the pathway that appears in the experimental data*
 
-	*Up(X) is the p-value calculated from the number of up-regulated genes*
+> <sub>*GO_EdgeCount is the sum of the number of outward edges from all the pathways considered for the given gene* 
 
-	*Down(X) is the p-value calculated from the number of down-regulated genes*
+> <sub>*Up(X) is the p-value calculated from the number of up-regulated genes*
 
-	*Sig(X) is the p-value calculated from the number of up and down-regulated genes*
+> <sub>*Down(X) is the p-value calculated from the number of down-regulated genes*
+
+> <sub>*Sig(X) is the p-value calculated from the number of up and down-regulated genes*
+
+The output format is almost the same as PECA Core, but the values are different since PECA-N incorporates biological network data when inferring rate parameter changes.
