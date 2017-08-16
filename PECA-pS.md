@@ -1,0 +1,103 @@
+## Description
+
+PECA-pS (pulsed SILAC) is a model that separates estimation of rate parameters from pulsed proteomics data, estimating synthesis and degradation rates per gene per measurement interval. 
+
+NOTE: For correct estimation of rates, the model requires that the time course pattern must be monotone decreasing in the channel representing degradation of pre-existing proteins, and monotone increasing in the channel representing synthesis of new proteins. The model does not know if this assumption holds true; the quality of the data needs to be checked by the user. 
+
+NOTE: We explain the tool at an example which used three labels: M for the PRE-existing proteins, H for the NEWly synthesized proteins and L as REFerence label. PECA-pS can also be applied to a two-label SILAC experiment. In that case, the REF label should be the sum of PRE and NEW. //REF is controlled variable? //ask //same label //askGS
+
+NOTE: the degradation rates for each interval can be easily average over the entire time course and converted to half-lives using the following formula:
+
+XXX
+
+## Parameters
+
+### Working Directory
+
+See [PECA Core Working Directory](#heading=h.w6ot40ipphv0)
+
+### About Data
+
+#### Time Points
+
+Specification of the time points in the datasets(default: 0 1 2 4 6 9 12). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace. //ask
+
+#### Number of Replicates
+
+Specification of the number of replicates in the datasets for mRNA data and label-free proteomics data (default: 1)
+
+### Smoothing
+
+See [PECA Core Smoothing](#heading=h.cr5s5co06zir)
+
+### Select Data
+
+#### Gene Name Column
+
+The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
+
+#### Absolute mRNA Concentration Data  //ask absolute?
+
+The selected expression/numerical columns that should be used as mRNA data.
+
+> <sub>The columns should be ordered by timepoints and then by replicates.
+
+> <sub>Order:  time point 1 replicate 1, … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2 
+
+#### Data Input Form 1 
+
+Specification for the data input form of mRNA data, i.e. what data transformation has been applied already (default: Raw). 
+
+> <sub>*Raw: unprocessed, untransformed data.*
+
+> <sub>*ln: log_e transformed data.*
+
+> <sub>*log_2: log_2 transformed data.*
+
+> <sub>*log_10:  log_10 transformed data.*
+
+> <sub>*log_custom:  log_X transformed data, where X is a specified positive real value*
+
+#### PRE/REF SILAC Data 
+
+The selected expression/numerical columns that should be used as the channel representing degradation of pre-existing proteins (PRE), e.g. SILAC ratios of PRE/REF.
+
+Same order as [mRNA Data](#heading=h.woqv3b2k6vnk). The number of columns should also match mRNA Data.
+
+#### Data Input Form 2
+
+Specification for the data input form of PRE/REF SILAC Data (default: Raw).
+
+[Same as Data Input Form 1](#heading=h.bwcih7ex36y3)
+
+#### NEW/REF SILAC Data
+
+The selected expression/numerical columns that should be used as the channel representing synthesis of new proteins, e.g. SILAC ratios of NEW/REF.
+
+Same order as [mRNA Data](#heading=h.woqv3b2k6vnk). The number of columns should also match mRNA Data.
+
+#### Data Input Form 3
+
+Specification for the data input form of NEW/REF SILAC Data (default: Raw).
+
+[Same as Data Input Form 1](#heading=h.bwcih7ex36y3)
+
+### MCMC Parameters
+
+See [PECA Core MCMC Parameters](#heading=h.re4q74rpxfs4)
+
+## Output
+
+The text column is the gene name column provided from [Gene Name Column](#heading=h.uvh8x68czlq9)
+
+The main/expression columns are the log_e transformed mRNA and label-free proteomics data sets. 
+
+The numeric columns contain: RX, DX, signedCPRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points //ask
+
+	*RX is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)*
+
+	*DX is the degradation rate for the time interval*
+
+*	signedCPRX is the change point score for synthesis rates, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1)*
+
+> <sub>*signedCPDX is the change point score for degradation rates, where X is the interval between the time intervals above*
