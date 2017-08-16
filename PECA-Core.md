@@ -134,9 +134,9 @@ The main/expression columns are the log_e transformed Expression Series 1 and Ex
 
 The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points
 
-	RX is the rate ratio for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
+* RX is the rate ratio for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
 
-	signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation
+* signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation
 
 	FDRX is the False Discovery Rate, where X is the interval between the time intervals above
 
@@ -154,16 +154,16 @@ The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_si
 
 * MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
 
-	MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
+* MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
 
-	Max(Both) is the maximum value of -log_10(Sig(X)) for all X
+* Max(Both) is the maximum value of -log_10(Sig(X)) for all X
 
-	GO_size is the number of genes in the pathway
+* GO_size is the number of genes in the pathway
 
-	GO_size_background is the number of genes in the pathway that appears in the experimental data
+* GO_size_background is the number of genes in the pathway that appears in the experimental data
 
-	Up(X) is the p-value calculated from the number of up-regulated genes
+* Up(X) is the p-value calculated from the number of up-regulated genes
 
-	Down(X) is the p-value calculated from the number of down-regulated genes
+* Down(X) is the p-value calculated from the number of down-regulated genes
 
-	Sig(X) is the p-value calculated from the number of up and down-regulated genes
+* Sig(X) is the p-value calculated from the number of up and down-regulated genes
