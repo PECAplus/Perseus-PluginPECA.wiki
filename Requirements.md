@@ -12,5 +12,5 @@ PERSEUS version 1.6.0.2 (See [Perseus Download and Installation Guide](http://ww
 * Drag and drop the following from Perseus-PluginPECA-master\Plugin to the ‘bin’ folder above:
 
 
-    `pluginPECA.dll
+    `pluginPECA.dll \n
     PECAInstallations`
