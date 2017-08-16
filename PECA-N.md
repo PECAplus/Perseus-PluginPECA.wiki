@@ -133,7 +133,7 @@ Defines the total of number of post-burn-in samples to be recorded from MCMC (de
 
 Produces two matrices as output:
 
-1. See [PECA Core General Output](#heading=h.t8d5f1ehsoyd)
+1. See [PECA Core General Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#general-output)
 
 2. Enrichment Analysis Matrix (contains an extra GO_EdgeCount column compared to PECA Core Enrichment Analysis Matrix):
 
