@@ -72,8 +72,11 @@ The selected text column will be used as the gene ID identifiers in PECA analysi
 
 The selected expression/numerical columns that should be used as expression series 1 (typically mRNA concentration data), which comes before expression series 2 (typically protein concentration data) where expression series 1 represents degradation and 2 represents synthesis.
 
-**The columns should be ordered by timepoints and then by replicate**
-*Order:  time point 1 replicate 1, … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2* 
+***The columns should be ordered by timepoints and then by replicate***
+
+***Order***:
+*time point 1 replicate 1,
+* … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2
 
 ### Data Input Form 1 
 
