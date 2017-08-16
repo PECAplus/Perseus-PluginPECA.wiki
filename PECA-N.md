@@ -1,40 +1,40 @@
-## Description
+# Description
 
 PECA Core implements the core functionality for analyzing a two-level time series data set (e.g. paired protein and mRNA concentration data). It identifies significantly regulated genes at each time point with probability scores of significant change points. 
 
 Note that PECA Core does not deconvolute the contributions of changes in synthesis or degradation. 
 
-## Parameters
+# Parameters
 
-### Working Directory
+## Working Directory
 
 Specifies the directory where input files, output matrices and plots produced by PECA will be saved. It can be specified manually by typing in the path or the folder can be provided by using the "Select" button. 
 
 *Friendly Reminder*: DO NOT SELECT DESKTOP as the tool produces MANY files
 
-### About the Data
+## About the Data
 
-#### Number of Replicates
+### Number of Replicates
 
 Specification of the number of replicate experiments in the datasets for expression series 1 and 2 (default: 1)
 
-### Smoothing
+## Smoothing
 
 If checked, Gaussian Process (GP) smoothing will be applied to the datasets (default: unchecked).
 
-#### Gaussian Process Variance Parameter 
+### Gaussian Process Variance Parameter 
 
 Determines the variation of values from the mean (default 2.0). A small value will result in the function values changing quickly.
 
-#### Gaussian Process Scale Parameter
+### Gaussian Process Scale Parameter
 
 Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
 
-### Function Enrichment Analysis (FEA)
+## Function Enrichment Analysis (FEA)
 
 If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA and the result will be displayed as an additional output matrix (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
 
-#### Biological Function Annotation Files
+### Biological Function Annotation Files
 
 Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
 
@@ -54,25 +54,25 @@ Specifies the file path of the function annotation file that should be used for 
 
 //github
 
-#### Enrichment Analysis FDR Cutoff
+### Enrichment Analysis FDR Cutoff
 
 Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
 
-#### Minimum % of Genes to Consider a Pathway to Be Tested
+### Minimum % of Genes to Consider a Pathway to Be Tested
 
 Specifies the minimum percentage of genes needed in the experimental data for a pathway to be analyzed (default 0). For instance, if 20% is specified, then at least 20 genes need to be present in the experimental data for a pathway of 100 genes. The value of this parameter should lie between 0 and 100.  
 
-#### Minimum Number of Genes For Hypothesis Testing
+### Minimum Number of Genes For Hypothesis Testing
 
 Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer. 
 
-### Select Data
+## Select Data
 
-#### Gene Name Column
+### Gene Name Column
 
 The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
 
-#### Expression Series 1
+### Expression Series 1
 
 The selected expression/numerical columns that should be used as expression series 1 (typically mRNA concentration data), which comes before expression series 2 (typically protein concentration data) where expression series 1 represents degradation and 2 represents synthesis.
 
@@ -80,7 +80,7 @@ The selected expression/numerical columns that should be used as expression seri
 
 > <sub>*Order:  time point 1 replicate 1, … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2* 
 
-#### Data Input Form 1 
+### Data Input Form 1 
 
 Specification for the data input form of Expression Series 1, i.e. what data transformation has been applied already (default: Raw). 
 
@@ -94,37 +94,37 @@ Specification for the data input form of Expression Series 1, i.e. what data tra
 
 > <sub>*log_custom: log_X transformed data, where X is a specified positive real value*
 
-#### Expression Series 2
+### Expression Series 2
 
 The selected expression/numerical columns that should be used as expression series 2 (typically protein concentration data) which comes after expression series 1 (default: second half of expression/numerical columns).
 
 Same order as [Expression Series 1](#heading=h.6iequ8647567). The number of columns should also match expression series 1. 
 
-#### Data Input Form 2
+### Data Input Form 2
 
 Specification for the data input form of Expression Series 2 (default: Raw).
 
 [Same as Data Input Form 1](#heading=h.jq3zz0efixpi)
 
-### MCMC Parameters
+## MCMC Parameters
 
 PECA model parameters are estimated using a sampling-based algorithm called MCMC (Markov chain Monte Carlo), which requires the parameters below. All values should be positive integers.
 
-#### MCMC Burn-In
+### MCMC Burn-In
 
 Defines the iterations to be thrown away at the beginning of MCMC run, i.e. the burn-in period (default: 1000).
 
-#### MCMC Thinning
+### MCMC Thinning
 
 Defines the interval in which iterations of MCMC are recorded (default: 10).
 
-#### MCMC Samples
+### MCMC Samples
 
 Defines the total of number of post-burn-in samples to be recorded from MCMC (default: 1000).
 
-## Output
+# Output
 
-### General Output
+## General Output
 
 The text column is the gene name column provided by [Gene Name Column](#heading=h.ftah2ydkxo03).
 
@@ -140,7 +140,7 @@ The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy t
 
 NOTE: the rate ratio itself does NOT inform on the significance or direction of the change. The DIFFERENCE between consecutive rate ratios (adjacent time intervals) describes the direction of change, and the FDR the significance. 
 
-### FEA Output (if FEA had been checked)
+## FEA Output (if FEA had been checked)
 
 The text column contains: the gene name column provided from [Gene Name Column](#heading=h.ftah2ydkxo03), GO_name, GO_id
 
