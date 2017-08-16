@@ -1,4 +1,4 @@
-## Description
+# Description
 
 PECA-pS (pulsed SILAC) is a model that separates estimation of rate parameters from pulsed proteomics data, estimating synthesis and degradation rates per gene per measurement interval. 
 
@@ -10,33 +10,33 @@ NOTE: the degradation rates for each interval can be easily average over the ent
 
 XXX
 
-## Parameters
+# Parameters
 
-### Working Directory
+## Working Directory
 
 See [PECA Core Working Directory](#heading=h.w6ot40ipphv0)
 
-### About Data
+## About Data
 
-#### Time Points
+### Time Points
 
 Specification of the time points in the datasets(default: 0 1 2 4 6 9 12). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace. //ask
 
-#### Number of Replicates
+### Number of Replicates
 
 Specification of the number of replicates in the datasets for mRNA data and label-free proteomics data (default: 1)
 
-### Smoothing
+## Smoothing
 
 See [PECA Core Smoothing](#heading=h.cr5s5co06zir)
 
-### Select Data
+## Select Data
 
-#### Gene Name Column
+### Gene Name Column
 
 The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
 
-#### Absolute mRNA Concentration Data  //ask absolute?
+### Absolute mRNA Concentration Data  //ask absolute?
 
 The selected expression/numerical columns that should be used as mRNA data.
 
@@ -44,7 +44,7 @@ The selected expression/numerical columns that should be used as mRNA data.
 
 > <sub>Order:  time point 1 replicate 1, … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2 
 
-#### Data Input Form 1 
+### Data Input Form 1 
 
 Specification for the data input form of mRNA data, i.e. what data transformation has been applied already (default: Raw). 
 
@@ -58,35 +58,35 @@ Specification for the data input form of mRNA data, i.e. what data transformatio
 
 > <sub>*log_custom:  log_X transformed data, where X is a specified positive real value*
 
-#### PRE/REF SILAC Data 
+### PRE/REF SILAC Data 
 
 The selected expression/numerical columns that should be used as the channel representing degradation of pre-existing proteins (PRE), e.g. SILAC ratios of PRE/REF.
 
 Same order as [mRNA Data](#heading=h.woqv3b2k6vnk). The number of columns should also match mRNA Data.
 
-#### Data Input Form 2
+### Data Input Form 2
 
 Specification for the data input form of PRE/REF SILAC Data (default: Raw).
 
 [Same as Data Input Form 1](#heading=h.bwcih7ex36y3)
 
-#### NEW/REF SILAC Data
+### NEW/REF SILAC Data
 
 The selected expression/numerical columns that should be used as the channel representing synthesis of new proteins, e.g. SILAC ratios of NEW/REF.
 
 Same order as [mRNA Data](#heading=h.woqv3b2k6vnk). The number of columns should also match mRNA Data.
 
-#### Data Input Form 3
+### Data Input Form 3
 
 Specification for the data input form of NEW/REF SILAC Data (default: Raw).
 
 [Same as Data Input Form 1](#heading=h.bwcih7ex36y3)
 
-### MCMC Parameters
+## MCMC Parameters
 
 See [PECA Core MCMC Parameters](#heading=h.re4q74rpxfs4)
 
-## Output
+# Output
 
 The text column is the gene name column provided from [Gene Name Column](#heading=h.uvh8x68czlq9)
 
