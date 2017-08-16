@@ -44,9 +44,7 @@ Specifies the file path of the function annotation file that should be used for 
 ***File Format***:
 
 1First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB
-
 2Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved
-
 3Third column named as 'pathway', specifying the pathways involved
 
 [Sample file with annotations for human genes](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/module.txt)
