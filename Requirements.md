@@ -6,7 +6,7 @@ PERSEUS version 1.6.0.2 (See [Perseus Download and Installation Guide](http://ww
 
 # Installing the plugin
 
-> [Download Perseus-PluginPECA ZIP](https://github.com/PECAplus/Perseus-PluginPECA/archive/master.zip)
-> Unzip the file
-> Locate the directory of Perseus.exe, which contains ‘bin’ folder
-> Drag and drop ‘pluginPECA.dll’ file and ‘PECAInstallations’ folder from Perseus-PluginPECA-master\Plugin to the ‘bin’ folder above
+* [Download Perseus-PluginPECA ZIP](https://github.com/PECAplus/Perseus-PluginPECA/archive/master.zip)
+* Unzip the file
+* Locate the directory of Perseus.exe, which contains ‘bin’ folder
+* Drag and drop ‘pluginPECA.dll’ file and ‘PECAInstallations’ folder from Perseus-PluginPECA-master\Plugin to the ‘bin’ folder above
