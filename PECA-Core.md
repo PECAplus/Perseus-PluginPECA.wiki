@@ -38,7 +38,8 @@ If checked, a time-dependent functional enrichment analysis will be performed on
 
 Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
 
-*Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'. [Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
+*Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'.
+[Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
 
 
 ***File Format***:
@@ -128,7 +129,7 @@ Defines the total of number of post-burn-in samples to be recorded from MCMC (de
 
 ## General Output
 
-The text column is the gene name column provided by [Gene Name Column](#heading=h.ftah2ydkxo03).
+The text column is the gene name column provided by [Gene Name Column](#gene-name-column).
 
 The main/expression columns are the log_e transformed Expression Series 1 and Expression Series 2 data sets. 
 
@@ -144,7 +145,7 @@ NOTE: the rate ratio itself does NOT inform on the significance or direction of 
 
 ## FEA Output (if FEA had been checked)
 
-The text column contains: the gene name column provided from [Gene Name Column](#heading=h.ftah2ydkxo03), GO_name, GO_id
+The text column contains: the gene name column provided from [Gene Name Column](#gene-name-column), GO_name, GO_id
 
 * GO_name is the name of the Gene Ontology
 
