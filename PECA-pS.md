@@ -4,7 +4,7 @@ PECA-pS (pulsed SILAC) is a model that separates estimation of rate parameters f
 
 NOTE: For correct estimation of rates, the model requires that the time course pattern must be monotone decreasing in the channel representing degradation of pre-existing proteins, and monotone increasing in the channel representing synthesis of new proteins. The model does not know if this assumption holds true; the quality of the data needs to be checked by the user. 
 
-NOTE: We explain the tool at an example which used three labels: M for the PRE-existing proteins, H for the NEWly synthesized proteins and L as REFerence label. PECA-pS can also be applied to a two-label SILAC experiment. In that case, the REF label should be the sum of PRE and NEW. //REF is controlled variable? //ask //same label //askGS
+NOTE: We explain the tool at an example which used three labels: M for the PRE-existing proteins, H for the NEWly synthesized proteins and L as REFerence label. PECA-pS can also be applied to a two-label SILAC experiment. In that case, the REF label should be the sum of PRE and NEW. 
 
 NOTE: the degradation rates for each interval can be easily average over the entire time course and converted to half-lives using the following formula:
 
@@ -14,13 +14,15 @@ XXX
 
 ## Working Directory
 
-See [PECA Core Working Directory](#heading=h.w6ot40ipphv0)
+Specifies the directory where input files, output matrices and plots produced by PECA will be saved. It can be specified manually by typing in the path or the folder can be provided by using the "Select" button. 
+
+*Friendly Reminder*: DO NOT SELECT DESKTOP as the tool produces MANY files
 
 ## About Data
 
 ### Time Points
 
-Specification of the time points in the datasets(default: 0 1 2 4 6 9 12). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace. //ask
+Specification of the time points in the datasets(default: 0 1 2 4 6 9 12). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace.
 
 ### Number of Replicates
 
@@ -28,7 +30,15 @@ Specification of the number of replicates in the datasets for mRNA data and labe
 
 ## Smoothing
 
-See [PECA Core Smoothing](#heading=h.cr5s5co06zir)
+If checked, Gaussian Process (GP) smoothing will be applied to the datasets (default: unchecked).
+
+### Gaussian Process Variance Parameter 
+
+Determines the variation of values from the mean (default 2.0). A small value will result in the function values changing quickly.
+
+### Gaussian Process Scale Parameter
+
+Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
 
 ## Select Data
 
@@ -36,33 +46,39 @@ See [PECA Core Smoothing](#heading=h.cr5s5co06zir)
 
 The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
 
-### Absolute mRNA Concentration Data  //ask absolute?
+### Absolute mRNA Concentration Data 
 
 The selected expression/numerical columns that should be used as mRNA data.
 
-> <sub>The columns should be ordered by timepoints and then by replicates.
+*The columns should be ordered by timepoints and then by replicate*
 
-> <sub>Order:  time point 1 replicate 1, … , time point N replicate 1 , time point 1 replicate 2 , … , time point N replicate 2 
+*Order*:
+* time point 1 replicate 1
+* … 
+* time point N replicate 1
+* time point 1 replicate 2
+* …
+* time point N replicate 2
 
 ### Data Input Form 1 
 
 Specification for the data input form of mRNA data, i.e. what data transformation has been applied already (default: Raw). 
 
-> <sub>*Raw: unprocessed, untransformed data.*
+* Raw: unprocessed, untransformed data.
 
-> <sub>*ln: log_e transformed data.*
+* ln: log_e transformed data.
 
-> <sub>*log_2: log_2 transformed data.*
+* log_2: log_2 transformed data.
 
-> <sub>*log_10:  log_10 transformed data.*
+* log_10: log_10 transformed data.
 
-> <sub>*log_custom:  log_X transformed data, where X is a specified positive real value*
+* log_custom: log_X transformed data, where X is a specified positive real value
 
 ### PRE/REF SILAC Data 
 
 The selected expression/numerical columns that should be used as the channel representing degradation of pre-existing proteins (PRE), e.g. SILAC ratios of PRE/REF.
 
-Same order as [mRNA Data](#heading=h.woqv3b2k6vnk). The number of columns should also match mRNA Data.
+Same order as [mRNA Data](#absolute-mrna-concentration-data). The number of columns should also match mRNA Data.
 
 ### Data Input Form 2
 
@@ -92,7 +108,7 @@ The text column is the gene name column provided from [Gene Name Column](#headin
 
 The main/expression columns are the log_e transformed mRNA and label-free proteomics data sets. 
 
-The numeric columns contain: RX, DX, signedCPRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points //ask
+The numeric columns contain: RX, DX, signedCPRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points 
 
 	*RX is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)*
 
