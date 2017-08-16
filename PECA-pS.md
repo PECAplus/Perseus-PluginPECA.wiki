@@ -8,7 +8,7 @@ NOTE: We explain the tool at an example which used three labels: M for the PRE-e
 
 NOTE: the degradation rates for each interval can be easily average over the entire time course and converted to half-lives using the following formula:
 
-
+![](images/halfLife.gif), where ![](images/lambda.png) is the average degradation rate
 
 # Parameters
 
