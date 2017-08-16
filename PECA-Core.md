@@ -139,7 +139,7 @@ The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy t
 
 * signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation
 
-	FDRX is the False Discovery Rate, where X is the interval between the time intervals above
+* FDRX is the False Discovery Rate, where X is the interval between the time intervals above
 
 NOTE: the rate ratio itself does NOT inform on the significance or direction of the change. The DIFFERENCE between consecutive rate ratios (adjacent time intervals) describes the direction of change, and the FDR the significance. 
 
