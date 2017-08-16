@@ -141,28 +141,28 @@ For matrix 2:
 
 The text column contains: the gene name column provided from [Gene Name Column](#gene-name-column), GO_name, GO_id
 
-> <sub>*GO_name is the name of the Gene Ontology*
+* GO_name is the name of the Gene Ontology
 
-> <sub>*GO_id is the ID of the Gene Ontology*
+* GO_id is the ID of the Gene Ontology
 
 The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X), where X is the interval between the time intervals corresponding to signedCPSX
 
-> <sub>*MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X*
+* MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
 
-> <sub>*MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X*
+* MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
 
-> <sub>*Max(Both) is the maximum value of -log_10(Sig(X))for all X*
+* Max(Both) is the maximum value of -log_10(Sig(X))for all X
 
-> <sub>*GO_size is the number of genes in the pathway*
+* GO_size is the number of genes in the pathway
 
-> <sub>*GO_size_background is the number of genes in the pathway that appears in the experimental data*
+* GO_size_background is the number of genes in the pathway that appears in the experimental data
 
-> <sub>*GO_EdgeCount is the sum of the number of outward edges from all the pathways considered for the given gene* 
+* GO_EdgeCount is the sum of the number of outward edges from all the pathways considered for the given gene
 
-> <sub>*Up(X) is the p-value calculated from the number of up-regulated genes*
+* Up(X) is the p-value calculated from the number of up-regulated genes
 
-> <sub>*Down(X) is the p-value calculated from the number of down-regulated genes*
+* Down(X) is the p-value calculated from the number of down-regulated genes
 
-> <sub>*Sig(X) is the p-value calculated from the number of up and down-regulated genes*
+* Sig(X) is the p-value calculated from the number of up and down-regulated genes
 
 The output format is almost the same as PECA Core, but the values are different since PECA-N incorporates biological network data when inferring rate parameter changes.
