@@ -70,7 +70,7 @@ Specification for the data input form of Absolute mRNA Concentration Data, i.e. 
 
 * log_custom: log_X transformed data, where X is a specified positive real value
 
-### Protein Concentration Data //ask
+### Protein Concentration Data
 
 The selected expression/numerical columns that should be used as 'artificial' protein concentrations.
 
@@ -80,12 +80,36 @@ Same order as [mRNA Data](#mrna-concentration-data). The number of columns shoul
 
 Specification for the data input form of Data 1 (default: Raw).
 
-[Same as Data Input Form 1](#heading=h.oibjx0e2q5o6)
+[Same as Data Input Form 1](#data-input-form-1)
 
 ## MCMC Parameters
 
-See [PECA Core MCMC Parameters](#heading=h.re4q74rpxfs4)
+PECA model parameters are estimated using a sampling-based algorithm called MCMC (Markov chain Monte Carlo), which requires the parameters below. All values should be positive integers.
+
+### MCMC Burn-In
+
+Defines the iterations to be thrown away at the beginning of MCMC run, i.e. the burn-in period (default: 1000).
+
+### MCMC Thinning
+
+Defines the interval in which iterations of MCMC are recorded (default: 10).
+
+### MCMC Samples
+
+Defines the total of number of post-burn-in samples to be recorded from MCMC (default: 1000).
 
 # Output
 
-See [PECA-pS Output](#heading=h.ipg2h2o8u820)
+The text column is the gene name column provided from [Gene Name Column](#gene-name-column)
+
+The main/expression columns are the log_e transformed mRNA and SILAC data sets. 
+
+The numeric columns contain: RX, DX, signedCPRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points 
+
+* RX is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
+
+* DX is the degradation rate for the time interval
+
+* signedCPRX is the change point score for synthesis rates, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1)
+
+* signedCPDX is the change point score for degradation rates, where X is the interval between the time intervals above
