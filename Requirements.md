@@ -11,6 +11,6 @@ PERSEUS version 1.6.0.2 (See [Perseus Download and Installation Guide](http://ww
 * Locate the directory of `Perseus.exe`, which contains `bin` folder
 * Drag and drop the following from `Perseus-PluginPECA-master\Plugin` to the `bin` folder above:
     
-    `pluginPECA.dll`
+    `pluginPECA.dll` file 
 
-    `PECAInstallations`
+    `PECAInstallations` folder
