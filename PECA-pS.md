@@ -48,7 +48,7 @@ The selected text column will be used as the gene ID identifiers in PECA analysi
 
 ### Absolute mRNA Concentration Data 
 
-The selected expression/numerical columns that should be used as mRNA data.
+The selected expression/numerical columns that should be used as mRNA data (default: first third of expression/numeric columns).
 
 *The columns should be ordered by timepoints and then by replicate*
 
@@ -76,7 +76,7 @@ Specification for the data input form of mRNA data, i.e. what data transformatio
 
 ### PRE/REF SILAC Data 
 
-The selected expression/numerical columns that should be used as the channel representing degradation of pre-existing proteins (PRE), e.g. SILAC ratios of PRE/REF.
+The selected expression/numerical columns that should be used as the channel representing degradation of pre-existing proteins (PRE), e.g. SILAC ratios of PRE/REF (default: second third of expression/numeric columns).
 
 Same order as [mRNA Data](#absolute-mrna-concentration-data). The number of columns should also match mRNA Data.
 
@@ -88,7 +88,7 @@ Specification for the data input form of PRE/REF SILAC Data (default: Raw).
 
 ### NEW/REF SILAC Data
 
-The selected expression/numerical columns that should be used as the channel representing synthesis of new proteins, e.g. SILAC ratios of NEW/REF.
+The selected expression/numerical columns that should be used as the channel representing synthesis of new proteins, e.g. SILAC ratios of NEW/REF (default: last third of expression/numeric columns).
 
 Same order as [mRNA Data](#absolute-mrna-concentration-data). The number of columns should also match mRNA Data.
 
