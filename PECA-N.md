@@ -6,15 +6,27 @@ PECA-N (Network) module is modified from PECA to incorporate user-provided biolo
 
 ## Working Directory
 
-See [PECA Core Working Directory](#heading=h.w6ot40ipphv0)
+Specifies the directory where input files, output matrices and plots produced by PECA will be saved. It can be specified manually by typing in the path or the folder can be provided by using the "Select" button. 
+
+*Friendly Reminder*: DO NOT SELECT DESKTOP as the tool produces MANY files
 
 ## About Data
 
-See [PECA Core About Data](#heading=h.blj4i5lwm1ul)
+### Number of Replicates
+
+Specification of the number of replicate experiments in the datasets for expression series 1 and 2 (default: 1)
 
 ## Smoothing
 
-See [PECA Core Smoothing](#heading=h.cr5s5co06zir)
+If checked, Gaussian Process (GP) smoothing will be applied to the datasets (default: unchecked).
+
+### Gaussian Process Variance Parameter 
+
+Determines the variation of values from the mean (default 2.0). A small value will result in the function values changing quickly.
+
+### Gaussian Process Scale Parameter
+
+Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
 
 ## Module Info
 
@@ -22,7 +34,18 @@ Specifies info about the user-provided biological network data. Similar to PECA 
 
 ### Function Annotation File
 
-See [PECA Core Function Annotation File](#heading=h.h15d9tpk94k9)
+Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
+
+*Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'.
+[Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
+
+***File Format***:
+
+1. First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB
+2. Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved
+3. Third column named as 'pathway', specifying the pathways involved
+
+[Sample file with annotations for human genes](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/module.txt)
 
 ### Minimum Size of Pathways
 
@@ -34,35 +57,89 @@ Specifies the maximum number of genes needed in a pathway for it to be considere
 
 ### Enrichment Analysis FDR Cutoff
 
-See [PECA Core Enrichment Analysis FDR Cutoff](#heading=h.jzksf2s7d0z8)
+Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
 
 ### Minimum % of Genes to Consider a Pathway
 
-See [PECA Core Minimum % of Genes to Consider a Pathway](#heading=h.40in8e6uzeqm)
+Specifies the minimum percentage of genes needed in the experimental data for a pathway to be analyzed (default 0). For instance, if 20% is specified, then at least 20 genes need to be present in the experimental data for a pathway of 100 genes. The value of this parameter should lie between 0 and 100.  
 
 ### Minimum Number For Hypothesis Testing
 
-See [PECA Core Minimum Number For Hypothesis Testing](#heading=h.ol9sgf47cfoj)
+Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer. 
 
 ## Select Data
 
-See [PECA Core Select Data](#heading=h.c2xc5jtnr1va)
+### Gene Name Column
+
+The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
+
+### Expression Series 1
+
+The selected expression/numerical columns that should be used as expression series 1 (typically mRNA concentration data), which comes before expression series 2 (typically protein concentration data) where expression series 1 represents degradation and 2 represents synthesis.
+
+*The columns should be ordered by timepoints and then by replicate*
+
+*Order*:
+* time point 1 replicate 1
+* … 
+* time point N replicate 1
+* time point 1 replicate 2
+* …
+* time point N replicate 2
+
+### Data Input Form 1 
+
+Specification for the data input form of Expression Series 1, i.e. what data transformation has been applied already (default: Raw). 
+
+* Raw: unprocessed, untransformed data.
+
+* ln: log_e transformed data.
+
+* log_2: log_2 transformed data.
+
+* log_10: log_10 transformed data.
+
+* log_custom: log_X transformed data, where X is a specified positive real value
+
+### Expression Series 2
+
+The selected expression/numerical columns that should be used as expression series 2 (typically protein concentration data) which comes after expression series 1 (default: second half of expression/numerical columns).
+
+Same order as [Expression Series 1](#expression-series-1). The number of columns should also match expression series 1. 
+
+### Data Input Form 2
+
+Specification for the data input form of Expression Series 2 (default: Raw).
+
+[Same as Data Input Form 1](#data-input-form-1)
 
 ## MCMC Parameters
 
-See [PECA Core MCMC Parameters](#heading=h.re4q74rpxfs4)
+PECA model parameters are estimated using a sampling-based algorithm called MCMC (Markov chain Monte Carlo), which requires the parameters below. All values should be positive integers.
+
+### MCMC Burn-In
+
+Defines the iterations to be thrown away at the beginning of MCMC run, i.e. the burn-in period (default: 1000).
+
+### MCMC Thinning
+
+Defines the interval in which iterations of MCMC are recorded (default: 10).
+
+### MCMC Samples
+
+Defines the total of number of post-burn-in samples to be recorded from MCMC (default: 1000).
 
 # Output
 
 Produces two matrices as output:
 
-> <sub>1. See [PECA Core General Output](#heading=h.t8d5f1ehsoyd)
+1. See [PECA Core General Output](#heading=h.t8d5f1ehsoyd)
 
-> <sub>2. Enrichment Analysis Matrix (contains an extra GO_EdgeCount column compared to PECA Core Enrichment Analysis Matrix):
+2. Enrichment Analysis Matrix (contains an extra GO_EdgeCount column compared to PECA Core Enrichment Analysis Matrix):
 
 For matrix 2:
 
-The text column contains: the gene name column provided from [Gene Name Column](https://docs.google.com/document/d/1v46yjeTMdryhBfDTc_f8ixbqk1OojArlNT7zquf8AUk/edit#heading=h.ftah2ydkxo03), GO_name, GO_id
+The text column contains: the gene name column provided from [Gene Name Column](#gene-name-column), GO_name, GO_id
 
 > <sub>*GO_name is the name of the Gene Ontology*
 
