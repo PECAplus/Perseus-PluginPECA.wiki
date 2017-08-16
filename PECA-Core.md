@@ -30,9 +30,9 @@ Determines the variation of values from the mean (default 2.0). A small value wi
 
 Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
 
-## Function Enrichment Analysis (FEA)
+## Gene Set Analysis (GSA)
 
-If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA and the result will be displayed as an additional output matrix (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+If checked, a time-dependent gene set analysis will be performed on the output matrix of PECA and the result will be displayed as an additional output matrix (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
 
 ### Biological Function Annotation Files
 
@@ -143,7 +143,7 @@ The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy t
 
 NOTE: the rate ratio itself does NOT inform on the significance or direction of the change. The DIFFERENCE between consecutive rate ratios (adjacent time intervals) describes the direction of change, and the FDR the significance. 
 
-## FEA Output (if FEA had been checked)
+## GSA Output (if GSA had been checked)
 
 The text column contains: the gene name column provided from [Gene Name Column](#gene-name-column), GO_name, GO_id
 
