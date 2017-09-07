@@ -32,12 +32,9 @@ Scaling factor that determines the smoothness of the curve (default 1.0). A smal
 
 Specifies info about the user-provided biological network data. Similar to PECA with GSEA option checked, time-dependent functional enrichment analysis will be performed on the output matrix and a similar additional resulting matrix will be produced.
 
-### Function Annotation File
+### Biological Function Annotation File
 
 Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
-
-*Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'.
-[Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
 
 ***File Format***:
 
