@@ -38,10 +38,6 @@ If checked, a time-dependent gene set analysis will be performed on the output m
 
 Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
 
-*Note*: make sure this file is in Windows text file format. Windows text file uses '\r\n' as the end of line character, whereas Unix uses just '\n'.
-[Unix2dos](http://dos2unix.sourceforge.net) is recommended to convert from Unix format to DOS format.
-
-
 ***File Format***:
 
 1. First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB
