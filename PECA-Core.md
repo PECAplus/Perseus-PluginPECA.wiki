@@ -40,7 +40,7 @@ Specifies the file path of the function annotation file that should be used for 
 
 ***File Format***:
 
-1. First column named as 'Pathwayid', specifying the pathway IDs, e.g. from Gene Ontology and CPDB
+1. First column named as ‘Pathwayid’, specifying the pathway IDs, e.g. from Gene Ontology and Consensus Pathway DataBase
 2. Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved
 3. Third column named as 'pathway', specifying the pathways involved
 
