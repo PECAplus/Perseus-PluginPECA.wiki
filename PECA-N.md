@@ -104,6 +104,8 @@ Specification for the data input form of Expression Series 1, i.e. what data tra
 
 The selected expression/numerical columns that should be used as expression series 2 (typically protein concentration data) which comes after expression series 1 (default: second half of expression/numerical columns).
 
+Protein ‘expression’ values can be protein intensities from mass spectrometry experiments (e.g. Label Free Quantification, LFQ) or spectral counts or actual concentrations (if known).
+
 Same order as [Expression Series 1](#expression-series-1). The number of columns should also match expression series 1. 
 
 ### Data Input Form 2
