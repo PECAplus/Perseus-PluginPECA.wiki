@@ -74,6 +74,8 @@ The selected text column will be used as the gene ID identifiers in PECA analysi
 
 The selected expression/numerical columns that should be used as expression series 1 (typically mRNA concentration data), which comes before expression series 2 (typically protein concentration data) where expression series 1 represents degradation and 2 represents synthesis (default: first half of expression/numeric columns).
 
+RNA ‘expression’ data can be normalized read counts, e.g. FPKM, RPKM, or TPM, from an RNA seq experiment, or signal intensities from a single channel microarray experiment, or actual concentration (if known). 
+
 *The columns should be ordered by timepoints and then by replicate*
 
 *Order*:
