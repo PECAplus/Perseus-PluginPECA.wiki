@@ -54,14 +54,6 @@ Specifies the file path of the function annotation file that should be used for 
 
 [Sample file with annotations for human genes](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/module.txt)
 
-### Minimum Size of Pathways
-
-Specifies the minimum number of significant genes needed in a pathway for it to be considered (default 1). The value should be a non-negative integer.
-
-### Maximum Size of Pathways
-
-Specifies the maximum number of genes needed in a pathway for it to be considered (default 20). The value should be a non-negative integer.
-
 ### Enrichment Analysis FDR Cutoff
 
 Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
@@ -124,6 +116,14 @@ Specification for the data input form of Expression Series 2 (default: Raw).
 
 [Same as Data Input Form 1](#data-input-form-1)
 
+### mRNA Level Inference
+
+If checked, mRNA level inference will be performed, i.e. Expression Series 1 is assumed to be DNA concentrations with 1 as values and Expression Series 2 is set as the given [mRNA Expression Series](#mrna-expression-series) (default: unchecked). If not, Expression Series 1 and 2 are both set by the user as explained above.
+
+### mRNA Expression Series
+
+If mRNA Level Inference is checked, this is the selected expression/numerical columns that should be used as mRNA expression data.
+
 ## MCMC Parameters
 
 PECA model parameters are estimated using a sampling-based algorithm called MCMC (Markov chain Monte Carlo), which requires the parameters below. All values should be positive integers.
@@ -156,7 +156,7 @@ The text column contains: the gene name column provided from [Gene Name Column](
 
 * GO_id is the ID of the Gene Ontology
 
-The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X), where X is the interval between the time intervals corresponding to signedCPSX
+The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X),  where X indexes time points corresponding to signedCPSX
 
 * MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
 
