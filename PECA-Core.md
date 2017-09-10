@@ -1,3 +1,35 @@
+**Contents** 
+
+- [Description](#description)
+- [Parameters](#parameters)
+  - [Working Directory](#working-directory)
+  - [About the Data](#about-the-data)
+    - [Number of Replicates](#number-of-replicates)
+  - [Smoothing](#smoothing)
+    - [Gaussian Process Variance Parameter](#gaussian-process-variance-parameter)
+    - [Gaussian Process Scale Parameter](#gaussian-process-scale-parameter)
+  - [Gene Set Analysis (GSA)](#gene-set-analysis-gsa)
+    - [Biological Function Annotation Files](#biological-function-annotation-files)
+    - [Enrichment Analysis FDR Cutoff](#enrichment-analysis-fdr-cutoff)
+    - [Minimum % of Genes to Consider a Pathway](#minimum-%25-of-genes-to-consider-a-pathway)
+    - [Minimum Number of Genes For Hypothesis Testing](#minimum-number-of-genes-for-hypothesis-testing)
+  - [Select Data](#select-data)
+    - [Gene Name Column](#gene-name-column)
+    - [Expression Series 1](#expression-series-1)
+    - [Data Input Form 1](#data-input-form-1)
+    - [Expression Series 2](#expression-series-2)
+    - [Data Input Form 2](#data-input-form-2)
+    - [mRNA Level Inference](#mrna-level-inference)
+    - [mRNA Expression Series](#mrna-expression-series)
+    - [Data Input Form](#data-input-form)
+  - [MCMC Parameters](#mcmc-parameters)
+    - [MCMC Burn-In](#mcmc-burn-in)
+    - [MCMC Thinning](#mcmc-thinning)
+    - [MCMC Samples](#mcmc-samples)
+- [Output](#output)
+  - [General Output](#general-output)
+  - [GSA Output (if GSA had been checked)](#gsa-output-if-gsa-had-been-checked)
+
 # Description
 
 **PECA Core** implements the core functionality for analyzing a two-level time series data set (e.g. paired protein and mRNA concentration data). It identifies significantly regulated genes at each time point with probability scores of significant change points. 
