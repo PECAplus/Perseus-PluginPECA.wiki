@@ -1,4 +1,4 @@
-**Contents** 
+# Contents
 
 - [Description](#description)
 - [Parameters](#parameters)
