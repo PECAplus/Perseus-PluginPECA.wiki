@@ -46,7 +46,6 @@ Specifies the file path of the function annotation file that should be used for 
 
 [Sample file with annotations for human genes](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/module.txt)
 
-
 ### Enrichment Analysis FDR Cutoff
 
 Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
