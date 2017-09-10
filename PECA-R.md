@@ -25,6 +25,7 @@
     - [MCMC Thinning](#mcmc-thinning)
     - [MCMC Samples](#mcmc-samples)
 - [Output](#output)
+  - [General Output](#general-output)
   - [GSA Output (if GSA had been checked)](#gsa-output-if-gsa-had-been-checked)
 
 # Description
@@ -157,6 +158,8 @@ Defines the interval in which iterations of MCMC are recorded (default: 10).
 Defines the total of number of post-burn-in samples to be recorded from MCMC (default: 1000).
 
 # Output
+
+## General Output
 
 The text column is the gene name column provided from [Gene Name Column](#gene-name-column)
 
