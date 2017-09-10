@@ -38,4 +38,9 @@ A quick start guide for **PECA Core** using [Sample Files](https://github.com/PE
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreparameters2.png)
 
 3. Press 'OK' to start running.  
-NOTE THAT If you have any anti-virus software running, you might be prompted to give access to `peca.exe`, `fdr.exe` and `gsa.exe`. Please confirm YES to all of them
+NOTE THAT If you have any anti-virus software running, you might be prompted to give access to `peca.exe`, `fdr.exe` and `gsa.exe`. Please grant access to all of them.
+
+4. At the end of the processing, you will obtain two output matrices (if GSA Analysis is checked) as described by [Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#output).  
+The left output matrix is [General Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#general-output) and the right output matrix is [GSA Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#gsa-output-if-gsa-had-been-checked)
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreoutput.png)
