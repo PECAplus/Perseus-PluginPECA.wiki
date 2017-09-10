@@ -10,20 +10,29 @@ Confirm that PluginPECA has been successfully installed by checking whether the 
 
 # Quick Start with PECA Core
 
-A quick start guide for **PECA Core** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters) (also applies in a similar way to PECA-N, differing in that the GSA parts become a requirement for PECA-N and an extra `Edge File` entry).
+A quick start guide for **PECA Core** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters) (also applies in a similar way to PECA-N, differing in that the GSA parameters are required for PECA-N and an extra `Edge File` parameter).
 
 ## Loading the Input Matrix
 
-* Select `Generic Matrix Upload` under `Load`  
+1. Select `Generic Matrix Upload` under `Load`  
 
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/genericUpload.png)
 
-* Select the file path of `N_Sample.txt` for `File` option
+2. Select the file path of `N_Sample.txt` for `File` option
 
-* Insert the `ENSG` column under `Text` columns and insert the rest of the columns under `Main` columns.
+3. Insert the `ENSG` column under `Text` columns and insert the rest of the columns (i.e. R1t0, R1t0.5, ..., LFQ.intensity.8_30h_RS3) under `Main` columns.
 
-* Press `OK`
+4. Press `OK`
 
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/getInputCore.png)
 
+## Run PECA Core
 
+1. Select `PECA Core` under `PECA` button
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/selectPECACore.png)
+
+2. Fill out the PECA Core Parameters based on the [Sample Parameters for PECA Core](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters)
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreparameters1.png)
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreparameters2.png)
