@@ -3,7 +3,7 @@
 - [Description](#description)
 - [Parameters](#parameters)
   - [Working Directory](#working-directory)
-  - [About the Data](#about-the-data)
+  - [About Data](#about-data)
     - [Number of Replicates](#number-of-replicates)
   - [Smoothing](#smoothing)
     - [Gaussian Process Variance Parameter](#gaussian-process-variance-parameter)
@@ -44,7 +44,7 @@ Specifies the directory where input files, output matrices and plots produced by
 
 *Friendly Reminder*: DO NOT SELECT DESKTOP as the tool produces MANY files
 
-## About the Data
+## About Data
 
 ### Number of Replicates
 
