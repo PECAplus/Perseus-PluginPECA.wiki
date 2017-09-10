@@ -91,13 +91,13 @@ Specification for the data input form of mRNA Concentration Data, i.e. what data
 
 * Raw: unprocessed, untransformed data.
 
-* ln: log_e transformed data.
+* ln: log<sub>e</sub> transformed data.
 
-* log_2: log_2 transformed data.
+* log_2: log<sub>2</sub> transformed data.
 
-* log_10: log_10 transformed data.
+* log_10: log<sub>10</sub> transformed data.
 
-* log_custom: log_X transformed data, where X is a specified positive real value
+* log_custom: log<sub>X</sub> transformed data, where X is a specified positive real value
 
 ### Protein Expression Data
 
@@ -131,7 +131,7 @@ Defines the total of number of post-burn-in samples to be recorded from MCMC (de
 
 The text column is the gene name column provided from [Gene Name Column](#gene-name-column)
 
-The main/expression columns are the log_e transformed mRNA and protein expression data sets. 
+The main/expression columns are the log<sub>e</sub> transformed mRNA and protein expression data sets. 
 
 The numeric columns contain: RY, DY, signedCPSX, signedCPDX, FDR_SX, FDR_DX, where X indexes time point (i.e. X=1 refers to the second time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
 
@@ -159,11 +159,11 @@ The text column contains: the gene name column provided from [Gene Name Column](
 
 The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, Up(X), Down(X), Sig(X), where X indexes time points corresponding to signedCPSX
 
-* MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
+* MaxSig(Up) is the maximum value of -log<sub>10</sub>(Up(X)) for all X
 
-* MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
+* MaxSig(Down) is the maximum value of -log<sub>10</sub>(Down(X)) for all X
 
-* Max(Both) is the maximum value of -log_10(Sig(X)) for all X
+* Max(Both) is the maximum value of -log<sub>10</sub>(Sig(X)) for all X
 
 * GO_size is the number of genes in the pathway
 
