@@ -30,7 +30,15 @@ Scaling factor that determines the smoothness of the curve (default 1.0). A smal
 
 ## Module Info
 
-Specifies info about the user-provided biological network data. Similar to PECA with GSEA option checked, time-dependent functional enrichment analysis will be performed on the output matrix and a similar additional resulting matrix will be produced.
+Specifies info about the user-provided biological network data. Similar to PECA with GSEA option checked, time-dependent functional enrichment analysis will be performed on the output matrix, in this case on the regulation rate ratio, and a similar additional resulting matrix will be produced.
+
+### Edge File
+
+Specifies the file path of the edge file as part of biological network data that should be used for the inference of rate parameters. 
+
+***File Format***:
+
+* Each line consists of 2 gene names, matching gene identifiers from Gene Name Column and representing an undirected edge with these 2 genes as vertices.
 
 ### Biological Function Annotation File
 
