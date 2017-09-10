@@ -20,7 +20,7 @@ A quick start guide for **PECA Core** using [Sample Files](https://github.com/PE
 
 * Select the file path of `N_Sample.txt` for `File` option
 
-* Insert the `ENSG` column under `Text` columns and insert the rest of the columns under `Main` columns.
+* Insert the `ENSG` column under `Text` columns and insert the rest of the columns (i.e. R1t0, R1t0.5, ..., LFQ.intensity.8_30h_RS3) under `Main` columns.
 
 * Press `OK`
 
