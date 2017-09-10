@@ -14,11 +14,13 @@ NOTE: the degradation rates for each interval can be easily average over the ent
 
 Specifies the directory where input files, output matrices and plots produced by PECA will be saved. It can be specified manually by typing in the path or the folder can be provided by using the "Select" button. 
 
+*Friendly Reminder*: DO NOT SELECT DESKTOP as the tool produces MANY files
+
 ## About the Data
 
 ### Time Points
 
-Specification of the time points in the datasets(default: 0 1 2 4 6 9 12). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace.
+Specification of the time points in the datasets(default: 0 1 2 3 4 5). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace.
 
 ### Number of Replicates
 
@@ -36,6 +38,32 @@ Determines the variation of values from the mean (default 2.0). A small value wi
 
 Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
 
+## Gene Set Analysis (GSA)
+
+If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA, in this case on the synthesis and degradation rates for PECA-pS and R, and the result will be displayed as two additional output matrix - the first one for synthesis rates and the second one for degradation rates (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+
+### Biological Function Annotation Files
+
+Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
+
+***File Format***:
+
+1. First column named as ‘Pathwayid’, specifying the pathway IDs, e.g. from Gene Ontology and Consensus Pathway DataBase
+2. Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved
+3. Third column named as 'pathway', specifying the pathways involved
+
+### Enrichment Analysis FDR Cutoff
+
+Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
+
+### Minimum % of Genes to Consider a Pathway to Be Tested
+
+Specifies the minimum percentage of genes needed in the experimental data for a pathway to be analyzed (default 0). For instance, if 20% is specified, then at least 20 genes need to be present in the experimental data for a pathway of 100 genes. The value of this parameter should lie between 0 and 100.  
+
+### Minimum Number of Genes For Hypothesis Testing
+
+Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer.
+
 ## Select Data
 
 ### Gene Name Column
@@ -44,7 +72,7 @@ The selected text column will be used as the gene ID identifiers in PECA analysi
 
 ### mRNA Concentration Data
 
-The selected expression/numerical columns that should be used as mRNA data.
+The selected expression/numerical columns that should be used as mRNA data (default: first third of expression/numeric columns).
 
 *The columns should be ordered by timepoints and then by replicate*
 
@@ -58,7 +86,7 @@ The selected expression/numerical columns that should be used as mRNA data.
 
 ### Data Input Form 1 
 
-Specification for the data input form of Absolute mRNA Concentration Data, i.e. what data transformation has been applied already (default: Raw). 
+Specification for the data input form of mRNA Concentration Data, i.e. what data transformation has been applied already (default: Raw). 
 
 * Raw: unprocessed, untransformed data.
 
@@ -70,9 +98,9 @@ Specification for the data input form of Absolute mRNA Concentration Data, i.e. 
 
 * log_custom: log_X transformed data, where X is a specified positive real value
 
-### Protein Concentration Data
+### Protein Expression Data
 
-The selected expression/numerical columns that should be used as 'artificial' protein concentrations.
+The selected expression/numerical columns that should be used as 'artificial' protein expressions.
 
 Same order as [mRNA Data](#mrna-concentration-data). The number of columns should also match mRNA Data.
 
@@ -102,14 +130,46 @@ Defines the total of number of post-burn-in samples to be recorded from MCMC (de
 
 The text column is the gene name column provided from [Gene Name Column](#gene-name-column)
 
-The main/expression columns are the log_e transformed mRNA and SILAC data sets. 
+The main/expression columns are the log_e transformed mRNA and protein expression data sets. 
 
-The numeric columns contain: RX, DX, signedCPRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points 
+The numeric columns contain: RY, DY, signedCPSX, signedCPDX, FDR_SX, FDR_DX, where X indexes time point starting from 1 (i.e. X=1 refers to the first time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
 
-* RX is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
+* RY is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time point indices 1 and 2)
 
-* DX is the degradation rate for the time interval
+* DY is the degradation rate for the time interval
 
-* signedCPRX is the change point score for synthesis rates, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1)
+* signedCPSX is the change point score for synthesis rates
 
-* signedCPDX is the change point score for degradation rates, where X is the interval between the time intervals above
+* signedCPDX is the change point score for degradation rates
+
+* FDR_SX is the False Discovery Rate for synthesis rate
+
+* FDR_DX is the False Discovery Rate for degradation rate
+
+## GSA Output (if GSA had been checked)
+
+GSA Output produces two additional matrices. The first additional matrix is GSA analysis on synthesis rates and the second one on degradation rates. The two additional matrices follow the same format as described below.
+
+The text column contains: the gene name column provided from [Gene Name Column](#gene-name-column), GO_name, GO_id
+
+* GO_name is the name of the Gene Ontology
+
+* GO_id is the ID of the Gene Ontology
+
+The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, Up(X), Down(X), Sig(X), where X indexes time points corresponding to signedCPSX
+
+* MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
+
+* MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
+
+* Max(Both) is the maximum value of -log_10(Sig(X)) for all X
+
+* GO_size is the number of genes in the pathway
+
+* GO_size_background is the number of genes in the pathway that appears in the experimental data
+
+* Up(X) is the p-value calculated from the number of up-regulated genes
+
+* Down(X) is the p-value calculated from the number of down-regulated genes
+
+* Sig(X) is the p-value calculated from the number of up and down-regulated genes
