@@ -135,7 +135,7 @@ The main/expression columns are the log<sub>e</sub> transformed mRNA and protein
 
 The numeric columns contain: RY, DY, signedCPSX, signedCPDX, FDR_SX, FDR_DX, where X indexes time point (i.e. X=1 refers to the second time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
 
-* RY is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time point indices 1 and 2)
+* RY is the synthesis rate for the time interval preceding the specified time point (e.g. if Y = 1, then the interval is between time point indices 1 and 2)
 
 * DY is the degradation rate for the time interval
 
