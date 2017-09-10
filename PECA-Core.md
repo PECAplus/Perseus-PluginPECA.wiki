@@ -117,6 +117,11 @@ If checked, mRNA level inference will be performed, i.e. Expression Series 1 is 
 
 If mRNA Level Inference is checked, this is the selected expression/numerical columns that should be used as mRNA expression data.
 
+### Data Input Form
+
+Specification for the data input form of mRNA Expression Series (default: Raw).
+
+[Same as Data Input Form 1](#data-input-form-1)
 
 ## MCMC Parameters
 
@@ -142,13 +147,14 @@ The text column is the gene name column provided by [Gene Name Column](#gene-nam
 
 The main/expression columns are the log_e transformed Expression Series 1 and Expression Series 2 data sets. 
 
-The numeric columns contain : RX, CPSX, signedCPSX, FDRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points
+The other numeric columns contain : RY, signedCPSX, FDRX, where X indexes time point starting from 1 (i.e. X=1 refers to the first time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
 
-* RX is the rate ratio for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
+* RY is the rate ratio for the time interval preceding the specified time point (e.g. if Y = 1, then the interval is between time point indices 1 and 2)
 
-* signedCPSX is the change point score with signs indicating up/down regulation, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1). Positive sign describes upregulation; negative sign down regulation
+* signedCPSX is the change point score with signs indicating up/down regulation.  
+Positive sign describes upregulation; negative sign down regulation.
 
-* FDRX is the False Discovery Rate, where X is the interval between the time intervals above
+* FDRX is the False Discovery Rate
 
 NOTE: the rate ratio itself does NOT inform on the significance or direction of the change. The DIFFERENCE between consecutive rate ratios (adjacent time intervals) describes the direction of change, and the FDR the significance. 
 
