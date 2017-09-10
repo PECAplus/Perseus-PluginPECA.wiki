@@ -1,3 +1,33 @@
+# Contents
+
+- [Description](#description)
+- [Parameters](#parameters)
+  - [Working Directory](#working-directory)
+  - [About Data](#about-data)
+    - [Number of Replicates](#number-of-replicates)
+  - [Smoothing](#smoothing)
+    - [Gaussian Process Variance Parameter](#gaussian-process-variance-parameter)
+    - [Gaussian Process Scale Parameter](#gaussian-process-scale-parameter)
+  - [Module Info](#module-info)
+    - [Edge File](#edge-file)
+    - [Biological Function Annotation File](#biological-function-annotation-file)
+    - [Enrichment Analysis FDR Cutoff](#enrichment-analysis-fdr-cutoff)
+    - [Minimum % of Genes to Consider a Pathway](#minimum-%25-of-genes-to-consider-a-pathway)
+    - [Minimum Number For Hypothesis Testing](#minimum-number-for-hypothesis-testing)
+  - [Select Data](#select-data)
+    - [Gene Name Column](#gene-name-column)
+    - [Expression Series 1](#expression-series-1)
+    - [Data Input Form 1](#data-input-form-1)
+    - [Expression Series 2](#expression-series-2)
+    - [Data Input Form 2](#data-input-form-2)
+    - [mRNA Level Inference](#mrna-level-inference)
+    - [mRNA Expression Series](#mrna-expression-series)
+  - [MCMC Parameters](#mcmc-parameters)
+    - [MCMC Burn-In](#mcmc-burn-in)
+    - [MCMC Thinning](#mcmc-thinning)
+    - [MCMC Samples](#mcmc-samples)
+- [Output](#output)
+
 # Description
 
 **PECA-N** (**Network**) module is modified from PECA to incorporate user-provided biological network data into the inference of rate parameter changes in co-regulated genes, where it is assumed that functionally related genes tend to be co-regulated along the time course. 

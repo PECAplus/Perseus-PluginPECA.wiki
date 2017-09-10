@@ -1,3 +1,34 @@
+# Contents
+
+- [Description](#description)
+- [Parameters](#parameters)
+  - [Working Directory](#working-directory)
+  - [About Data](#about-data)
+    - [Time Points](#time-points)
+    - [Number of Replicates](#number-of-replicates)
+  - [Smoothing](#smoothing)
+    - [Gaussian Process Variance Parameter](#gaussian-process-variance-parameter)
+    - [Gaussian Process Scale Parameter](#gaussian-process-scale-parameter)
+  - [Gene Set Analysis (GSA)](#gene-set-analysis-gsa)
+    - [Biological Function Annotation Files](#biological-function-annotation-files)
+    - [Enrichment Analysis FDR Cutoff](#enrichment-analysis-fdr-cutoff)
+    - [Minimum % of Genes to Consider a Pathway to Be Tested](#minimum-%25-of-genes-to-consider-a-pathway-to-be-tested)
+    - [Minimum Number of Genes For Hypothesis Testing](#minimum-number-of-genes-for-hypothesis-testing)
+  - [Select Data](#select-data)
+    - [Gene Name Column](#gene-name-column)
+    - [mRNA Concentration Data](#mrna-concentration-data)
+    - [Data Input Form 1](#data-input-form-1)
+    - [PRE/REF SILAC Data](#preref-silac-data)
+    - [Data Input Form 2](#data-input-form-2)
+    - [NEW/REF SILAC Data](#newref-silac-data)
+    - [Data Input Form 3](#data-input-form-3)
+  - [MCMC Parameters](#mcmc-parameters)
+    - [MCMC Burn-In](#mcmc-burn-in)
+    - [MCMC Thinning](#mcmc-thinning)
+    - [MCMC Samples](#mcmc-samples)
+- [Output](#output)
+  - [GSA Output (if GSA had been checked)](#gsa-output-if-gsa-had-been-checked)
+
 # Description
 
 **PECA-pS** (pulsed SILAC) is a model that separates estimation of rate parameters from pulsed proteomics data, estimating synthesis and degradation rates per gene per measurement interval. 

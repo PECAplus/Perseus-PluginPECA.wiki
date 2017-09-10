@@ -1,3 +1,32 @@
+# Contents
+
+- [Description](#description)
+- [Parameters](#parameters)
+  - [Working Directory](#working-directory)
+  - [About the Data](#about-the-data)
+    - [Time Points](#time-points)
+    - [Number of Replicates](#number-of-replicates)
+  - [Smoothing](#smoothing)
+    - [Gaussian Process Variance Parameter](#gaussian-process-variance-parameter)
+    - [Gaussian Process Scale Parameter](#gaussian-process-scale-parameter)
+  - [Gene Set Analysis (GSA)](#gene-set-analysis-gsa)
+    - [Biological Function Annotation Files](#biological-function-annotation-files)
+    - [Enrichment Analysis FDR Cutoff](#enrichment-analysis-fdr-cutoff)
+    - [Minimum % of Genes to Consider a Pathway to Be Tested](#minimum-%25-of-genes-to-consider-a-pathway-to-be-tested)
+    - [Minimum Number of Genes For Hypothesis Testing](#minimum-number-of-genes-for-hypothesis-testing)
+  - [Select Data](#select-data)
+    - [Gene Name Column](#gene-name-column)
+    - [mRNA Concentration Data](#mrna-concentration-data)
+    - [Data Input Form 1](#data-input-form-1)
+    - [Protein Expression Data](#protein-expression-data)
+    - [Data Input Form 2](#data-input-form-2)
+  - [MCMC Parameters](#mcmc-parameters)
+    - [MCMC Burn-In](#mcmc-burn-in)
+    - [MCMC Thinning](#mcmc-thinning)
+    - [MCMC Samples](#mcmc-samples)
+- [Output](#output)
+  - [GSA Output (if GSA had been checked)](#gsa-output-if-gsa-had-been-checked)
+
 # Description
 
 **PECA-R** (**Rate**) is a model that separates estimation of rate parameters from absolute concentration data, approximating synthesis and degradation rates from via two assumptions. See manuscript for PECAplus for detailed descriptions. 
