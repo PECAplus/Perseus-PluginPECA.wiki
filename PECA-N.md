@@ -36,6 +36,8 @@ Specifies info about the user-provided biological network data. Similar to PECA 
 
 Specifies the file path of the edge file as part of biological network data that should be used for the inference of rate parameters. 
 
+[Sample edge file](https://github.com/PECAplus/Perseus-PluginPECA/blob/master/Samples/edge.txt)
+
 ***File Format***:
 
 * Each line consists of 2 gene names, matching gene identifiers from Gene Name Column and representing an undirected edge with these 2 genes as vertices.
