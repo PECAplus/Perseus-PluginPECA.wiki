@@ -50,7 +50,7 @@ Specifies the file path of the function annotation file that should be used for 
 
 Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
 
-### Minimum % of Genes to Consider a Pathway to Be Tested
+### Minimum % of Genes to Consider a Pathway
 
 Specifies the minimum percentage of genes needed in the experimental data for a pathway to be analyzed (default 0). For instance, if 20% is specified, then at least 20 genes need to be present in the experimental data for a pathway of 100 genes. The value of this parameter should lie between 0 and 100.  
 
