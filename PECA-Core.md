@@ -146,7 +146,7 @@ The text column is the gene name column provided by [Gene Name Column](#gene-nam
 
 The main/expression columns are the log_e transformed Expression Series 1 and Expression Series 2 data sets. 
 
-The other numeric columns contain : RY, signedCPSX, FDRX, where X indexes time point starting from 1 (i.e. X=1 refers to the first time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
+The other numeric columns contain : RY, signedCPSX, FDRX, where X indexes time point (i.e. X=1 refers to the second time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
 
 * RY is the rate ratio for the time interval preceding the specified time point (e.g. if Y = 1, then the interval is between time point indices 1 and 2)
 
