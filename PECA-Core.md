@@ -32,7 +32,7 @@ Scaling factor that determines the smoothness of the curve (default 1.0). A smal
 
 ## Gene Set Analysis (GSA)
 
-If checked, a time-dependent gene set analysis will be performed on the output matrix of PECA and the result will be displayed as an additional output matrix (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA, in this case on the regulation rate ratio for PECA-core and N, and the result will be displayed as an additional output matrix (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
 
 ### Biological Function Annotation Files
 
@@ -108,6 +108,15 @@ Same order as [Expression Series 1](#expression-series-1). The number of columns
 Specification for the data input form of Expression Series 2 (default: Raw).
 
 [Same as Data Input Form 1](#data-input-form-1)
+
+### mRNA Level Inference
+
+If checked, mRNA level inference will be performed, i.e. Expression Series 1 is assumed to be DNA concentrations with 1 as values and Expression Series 2 is set as the given [mRNA Expression Series](#mrna-expression-series) (default: unchecked). If not, Expression Series 1 and 2 are both set by the user as explained above.
+
+### mRNA Expression Series
+
+If mRNA Level Inference is checked, this is the selected expression/numerical columns that should be used as mRNA expression data.
+
 
 ## MCMC Parameters
 
