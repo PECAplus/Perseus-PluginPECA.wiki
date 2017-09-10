@@ -72,7 +72,7 @@ Specifies the minimum number of significant genes (within the FDR cutoff) from t
 
 The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
 
-###}mRNA Concentration Data 
+### mRNA Concentration Data 
 
 The selected expression/numerical columns that should be used as mRNA data (default: first third of expression/numeric columns).
 
