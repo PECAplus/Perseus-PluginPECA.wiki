@@ -94,13 +94,13 @@ Specification for the data input form of Expression Series 1, i.e. what data tra
 
 * Raw: unprocessed, untransformed data.
 
-* ln: log_e transformed data.
+* ln: log<sub>e</sub> transformed data.
 
-* log_2: log_2 transformed data.
+* log_2: log<sub>2</sub> transformed data.
 
-* log_10: log_10 transformed data.
+* log_10: log<sub>10</sub> transformed data.
 
-* log_custom: log_X transformed data, where X is a specified positive real value
+* log_custom: log<sub>X</sub> transformed data, where X is a specified positive real value
 
 ### Expression Series 2
 
@@ -158,11 +158,11 @@ The text column contains: the gene name column provided from [Gene Name Column](
 
 The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X),  where X indexes time points corresponding to signedCPSX
 
-* MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
+* MaxSig(Up) is the maximum value of -log<sub>10</sub>(Up(X)) for all X
 
-* MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
+* MaxSig(Down) is the maximum value of -log<sub>10</sub>(Down(X)) for all X
 
-* Max(Both) is the maximum value of -log_10(Sig(X))for all X
+* Max(Both) is the maximum value of -log<sub>10</sub>(Sig(X)) for all X
 
 * GO_size is the number of genes in the pathway
 
