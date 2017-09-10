@@ -22,7 +22,7 @@ Specifies the directory where input files, output matrices and plots produced by
 
 ### Time Points
 
-Specification of the time points in the datasets(default: 0 1 2 4 6 9 12). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace.
+Specification of the time points in the datasets(default: 0 1 2 3 4 5). Time points can be in any units such as, minutes or hours, but units need to be the same across the entire list. They should be all numeric values, each separated by a whitespace
 
 ### Number of Replicates
 
@@ -40,13 +40,39 @@ Determines the variation of values from the mean (default 2.0). A small value wi
 
 Scaling factor that determines the smoothness of the curve (default 1.0). A small value will result in a function that stays close to the mean value.
 
+## Gene Set Analysis (GSA)
+
+If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA, in this case on the synthesis and degradation rates for PECA-pS and R, and the result will be displayed as two additional output matrix - the first one for synthesis rates and the second one for degradation rates (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+
+### Biological Function Annotation Files
+
+Specifies the file path of the function annotation file that should be used for the time-dependent functional enrichment analysis. 
+
+***File Format***:
+
+1. First column named as ‘Pathwayid’, specifying the pathway IDs, e.g. from Gene Ontology and Consensus Pathway DataBase
+2. Second column named as the same name as gene name columns provided in the parameters, specifying the genes involved
+3. Third column named as 'pathway', specifying the pathways involved
+
+### Enrichment Analysis FDR Cutoff
+
+Defines the FDR cutoff for which enrichment analysis should use when analyzing biological functions at specific time points (default 0.05, i.e. 5%). The value of this parameter should lie between 0 and 1 (e.g., 0.05, 0.1, 0.2).
+
+### Minimum % of Genes to Consider a Pathway to Be Tested
+
+Specifies the minimum percentage of genes needed in the experimental data for a pathway to be analyzed (default 0). For instance, if 20% is specified, then at least 20 genes need to be present in the experimental data for a pathway of 100 genes. The value of this parameter should lie between 0 and 100.  
+
+### Minimum Number of Genes For Hypothesis Testing
+
+Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer. }}
+
 ## Select Data
 
 ### Gene Name Column
 
 The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
 
-### Absolute mRNA Concentration Data 
+### }mRNA Concentration Data 
 
 The selected expression/numerical columns that should be used as mRNA data (default: first third of expression/numeric columns).
 
@@ -78,7 +104,7 @@ Specification for the data input form of mRNA data, i.e. what data transformatio
 
 The selected expression/numerical columns that should be used as the channel representing degradation of pre-existing proteins (PRE), e.g. SILAC ratios of PRE/REF (default: second third of expression/numeric columns).
 
-Same order as [mRNA Data](#absolute-mrna-concentration-data). The number of columns should also match mRNA Data.
+Same order as [mRNA Data](#mrna-concentration-data). The number of columns should also match mRNA Data.
 
 ### Data Input Form 2
 
@@ -90,7 +116,7 @@ Specification for the data input form of PRE/REF SILAC Data (default: Raw).
 
 The selected expression/numerical columns that should be used as the channel representing synthesis of new proteins, e.g. SILAC ratios of NEW/REF (default: last third of expression/numeric columns).
 
-Same order as [mRNA Data](#absolute-mrna-concentration-data). The number of columns should also match mRNA Data.
+Same order as [mRNA Data](#mrna-concentration-data). The number of columns should also match mRNA Data.
 
 ### Data Input Form 3
 
@@ -120,12 +146,16 @@ The text column is the gene name column provided from [Gene Name Column](#gene-n
 
 The main/expression columns are the log_e transformed mRNA and SILAC data sets. 
 
-The numeric columns contain: RX, DX, signedCPRX, where X is the dummy time point ranging from 0 to N-1, where N is # of time points, representing the index of the actual time points 
+The numeric columns contain: RY, DY, signedCPSX, signedCPDX, FDR_SX, FDR_DX, where X indexes time point starting from 1 (i.e. X=1 refers to the first time point) and Y indexes time point interval starting from 0 (i.e. Y=0 refers to the interval between the first and second time points).
 
-* RX is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time points 1 and 2)
+* RY is the synthesis rate for the time interval preceding the specified time point (e.g. if X = 1, then the interval is between time point indices 1 and 2)
 
-* DX is the degradation rate for the time interval
+* DY is the degradation rate for the time interval
 
-* signedCPRX is the change point score for synthesis rates, where X is the interval between the time intervals above (e.g. if X=1, then the interval is between R0 and R1)
+* signedCPSX is the change point score for synthesis rates
 
-* signedCPDX is the change point score for degradation rates, where X is the interval between the time intervals above
+* signedCPDX is the change point score for degradation rates
+
+* FDR_SX is the False Discovery Rate for synthesis rate
+
+* FDR_DX is the False Discovery Rate for degradation rate
