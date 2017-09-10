@@ -36,3 +36,6 @@ A quick start guide for **PECA Core** using [Sample Files](https://github.com/PE
 
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreparameters1.png)
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreparameters2.png)
+
+3. Press 'OK' to start running.  
+NOTE THAT If you have any anti-virus software running, you might be prompted to give access to `peca.exe`, `fdr.exe` and `gsa.exe`. Please confirm YES to all of them
