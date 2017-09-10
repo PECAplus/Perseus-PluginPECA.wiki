@@ -1,3 +1,13 @@
+# Contents
+
+- [Getting PluginPECA](#getting-pluginpeca)
+- [Quick Start with PECA Core](#quick-start-with-peca-core)
+  - [Loading the Input Matrix](#loading-the-input-matrix)
+  - [Run PECA Core](#run-peca-core)
+- [Quick Start with PECA-pS](#quick-start-with-peca-ps)
+  - [Loading the Input Matrix](#loading-the-input-matrix-1)
+  - [Run PECA-pS](#run-peca-ps)
+
 # Getting PluginPECA
 
 Follow the instructions on [Perseus Download and Installation Guide](http://www.coxdocs.org/doku.php?id=perseus:common:download_and_installation) to install PERSEUS.
