@@ -166,7 +166,7 @@ The text column contains: the gene name column provided from [Gene Name Column](
 
 * GO_id is the ID of the Gene Ontology
 
-The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, GO_EdgeCount, Up(X), Down(X), Sig(X), where X is the interval between the time intervals corresponding to signedCPSX
+The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, Up(X), Down(X), Sig(X), where X indexes time points corresponding to signedCPSX
 
 * MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
 
