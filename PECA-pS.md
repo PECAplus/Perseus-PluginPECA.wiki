@@ -64,7 +64,7 @@ Specifies the minimum percentage of genes needed in the experimental data for a 
 
 ### Minimum Number of Genes For Hypothesis Testing
 
-Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer. }}
+Specifies the minimum number of significant genes (within the FDR cutoff) from the experimental data for a particular pathway to be reported (default 1). Anything below this number will be assigned a p-value of 1. The value of this parameter should be a positive integer.
 
 ## Select Data
 
@@ -72,7 +72,7 @@ Specifies the minimum number of significant genes (within the FDR cutoff) from t
 
 The selected text column will be used as the gene ID identifiers in PECA analysis (default: first text column).
 
-### }mRNA Concentration Data 
+###}mRNA Concentration Data 
 
 The selected expression/numerical columns that should be used as mRNA data (default: first third of expression/numeric columns).
 
