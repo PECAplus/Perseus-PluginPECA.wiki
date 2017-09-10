@@ -159,3 +159,31 @@ The numeric columns contain: RY, DY, signedCPSX, signedCPDX, FDR_SX, FDR_DX, whe
 * FDR_SX is the False Discovery Rate for synthesis rate
 
 * FDR_DX is the False Discovery Rate for degradation rate
+
+## GSA Output (if GSA had been checked)
+
+GSA Output produces two additional matrices. The first additional matrix is GSA analysis on synthesis rates and the second one on degradation rates. The two additional matrices follow the same format as described below.
+
+The text column contains: the gene name column provided from [Gene Name Column](#gene-name-column), GO_name, GO_id
+
+* GO_name is the name of the Gene Ontology
+
+* GO_id is the ID of the Gene Ontology
+
+The numeric columns contain: MaxSig(Up), MaxSig(Down), Max(Both), GO_size, GO_size_background, Up(X), Down(X), Sig(X), where X indexes time points corresponding to signedCPSX
+
+* MaxSig(Up) is the maximum value of -log_10(Up(X)) for all X
+
+* MaxSig(Down) is the maximum value of -log_10(Down(X)) for all X
+
+* Max(Both) is the maximum value of -log_10(Sig(X)) for all X
+
+* GO_size is the number of genes in the pathway
+
+* GO_size_background is the number of genes in the pathway that appears in the experimental data
+
+* Up(X) is the p-value calculated from the number of up-regulated genes
+
+* Down(X) is the p-value calculated from the number of down-regulated genes
+
+* Sig(X) is the p-value calculated from the number of up and down-regulated genes
