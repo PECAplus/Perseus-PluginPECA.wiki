@@ -4,6 +4,6 @@ Follow the instructions on [Perseus Download and Installation Guide](http://www.
 
 Follow the instructions on [PluginPECA Installation](https://github.com/PECAplus/Perseus-PluginPECA#installing) to install PluginPECA.
 
-Confirm that PluginPECA has been successfully installed by checking whether the `PECA` button is available under `Processing`
+Confirm that PluginPECA has been successfully installed by checking whether the 'PECA' button is available under 'Processing'
 
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/PECAButton.png)
