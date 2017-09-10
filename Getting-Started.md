@@ -10,7 +10,7 @@ Confirm that PluginPECA has been successfully installed by checking whether the 
 
 # Quick Start with PECA Core
 
-A quick start guide for **PECA Core** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters) (also applies in a similar way to PECA-N, differing in that the GSA parameters are required for PECA-N and an extra `Edge File` parameter).
+A quick start guide for **PECA Core** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters) (also applies in a similar way to **PECA-N**, differing in that the GSA parameters are required for PECA-N and an extra `Edge File` parameter).
 
 ## Loading the Input Matrix
 
@@ -44,3 +44,45 @@ NOTE THAT If you have any anti-virus software running, you might be prompted to 
 The left output matrix is [General Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#general-output) and the right output matrix is [GSA Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#gsa-output-if-gsa-had-been-checked)
 
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreoutput.png)
+
+# Quick Start with PECA-pS
+
+A quick start guide for **PECA-pS** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-ps-parameters) (also applies in a similar way to **PECA-R**, differing in Data Input Form parameters that there is only one protein expression series for R as described [here](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-R#protein-expression-data)).
+
+## Loading the Input Matrix
+
+1. Select `Generic Matrix Upload` under `Load`  
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/genericUpload.png)
+
+2. Select the file path of `pS_Sample.txt` for `File` option
+
+3. Insert the `Gene_Group` column under `Text` columns and insert the rest of the columns (i.e. R1_LPS_0h, R1_LPS_01h, ..., HL_LPS_R2_12h) under `Main` columns.
+
+4. Press `OK`
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/getInputPS.png)
+
+## Run PECA-pS
+
+1. Select `PECA-pS` under `PECA` button
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/selectPECAPS.png)
+
+2. Fill out the PECA-pS Parameters based on the [Sample Parameters for PECA-pS](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-ps-parameters)
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/psparameters1.png)
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/psparameters2.png)
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/psparameters3.png)
+
+3. Press 'OK' to start running.  
+NOTE THAT If you have any anti-virus software running, you might be prompted to give access to `peca.exe`, `fdr.exe` and `gsa.exe`. Please grant access to all of them.
+
+4. At the end of the processing, you will obtain one output matrices (if GSA Analysis is not checked) as described by [Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#output).  
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/psoutput1.png)
+
+If GSA Analysis is checked, you will obtain three output matrices.  
+
+The left output matrix is [General Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#general-output), the middle output matrix is [GSA Output on Synthesis Rates](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#gsa-output-if-gsa-had-been-checked) and the right output matrix is [GSA Output on Degradation Rates](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#gsa-output-if-gsa-had-been-checked)
+
+![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/psoutput2.png)
