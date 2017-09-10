@@ -40,7 +40,8 @@ Scaling factor that determines the smoothness of the curve (default 1.0). A smal
 
 ## Gene Set Analysis (GSA)
 
-If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA, in this case on the synthesis and degradation rates for PECA-pS and R, and the result will be displayed as two additional output matrix - the first one for synthesis rates and the second one for degradation rates (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+If checked, a time-dependent functional enrichment analysis will be performed on the output matrix of PECA, specifically on the change point score based on synthesis and degradation rates for PECA-pS and R. The result will be displayed as two additional output matrix - the first one for synthesis rates and the second one for degradation rates (default unchecked). The resulting matrix reports the biological functions whose members are up or down-regulated at specific time points.
+
 
 ### Biological Function Annotation Files
 
