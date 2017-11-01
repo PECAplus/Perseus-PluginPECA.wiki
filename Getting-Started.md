@@ -20,7 +20,7 @@ Confirm that PluginPECA has been successfully installed by checking whether the 
 
 # Quick Start with PECA Core
 
-A quick start guide for **PECA Core** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters) (also applies in a similar way to **PECA-N**, differing in that the GSA parameters are required for PECA-N and an extra `Edge File` parameter).
+A quick start guide for **PECA Core** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-core-parameters) (also applies in a similar way to **PECA-N**, differing in that the GSA parameters and an extra `Edge File` parameter are required for PECA-N).
 
 ## Loading the Input Matrix
 
@@ -58,7 +58,7 @@ The left output matrix is [General Output](https://github.com/PECAplus/Perseus-P
 # Quick Start with PECA-pS
 
 A quick start guide for **PECA-pS** using [Sample Files](https://github.com/PECAplus/Perseus-PluginPECA/tree/master/Samples#peca-ps-parameters) (also applies in a similar way to **PECA-R**, differing in Data Input Form parameters that there is only one protein expression series for R as described [here](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-R#protein-expression-data)).
-
+ 
 ## Loading the Input Matrix
 
 1. Select `Generic Matrix Upload` under `Load`  
