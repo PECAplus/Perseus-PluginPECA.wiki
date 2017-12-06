@@ -50,7 +50,7 @@ A quick start guide for **PECA Core** using [Sample Files](https://github.com/PE
 3. Press 'OK' to start running.  
 NOTE THAT If you have any anti-virus software running, you might be prompted to give access to `peca.exe`, `fdr.exe` and `gsa.exe`. Please grant access to all of them.
 
-4. At the end of the processing, you will obtain two output matrices (if GSA Analysis is checked) as described by [Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#output).  
+4. At the end of the processing, you will obtain two output matrices (if GSA Analysis option has been selected) as described by [Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#output).  
 The left output matrix is [General Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#general-output) and the right output matrix is [GSA Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-Core#gsa-output-if-gsa-had-been-checked)
 
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/coreoutput.png)
@@ -88,10 +88,10 @@ A quick start guide for **PECA-pS** using [Sample Files](https://github.com/PECA
 3. Press 'OK' to start running.  
 NOTE THAT If you have any anti-virus software running, you might be prompted to give access to `peca.exe`, `fdr.exe` and `gsa.exe`. Please grant access to all of them.
 
-4. At the end of the processing, you will obtain one output matrices (if GSA Analysis is not checked) as described by [Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#output).  
+4. At the end of the processing, you will obtain one output matrices (if GSA Analysis option has not been checked) as described by [Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#output).  
 ![](https://github.com/PECAplus/Perseus-PluginPECA/wiki/images/psoutput1.png)
 
-If GSA Analysis is checked, you will obtain three output matrices.  
+If GSA Analysis option has been selected, you will obtain three output matrices.  
 
 The left output matrix is [General Output](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#general-output), the middle output matrix is [GSA Output on Synthesis Rates](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#gsa-output-if-gsa-had-been-checked) and the right output matrix is [GSA Output on Degradation Rates](https://github.com/PECAplus/Perseus-PluginPECA/wiki/PECA-pS#gsa-output-if-gsa-had-been-checked)
 
